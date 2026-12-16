@@ -6,8 +6,6 @@ A reusable tool for trainers. Write quiz questions in a **plain-text format**, t
 
 **▶ Open the tool:** https://dalyasg.github.io/quizforge-moodle/
 
-![Preview](preview.jpg)
-
 ## Syntax
 ```text
 Q: Which device forwards packets between networks?
@@ -27,6 +25,14 @@ SA: What translates names to IPs? = DNS | Domain Name System
 - Arabic and English UI, and Arabic questions are fully supported
 
 Born from real work: building question banks for Moodle courses in less time.
+
+## Project structure
+```
+index.html      markup
+css/style.css   styles (brand palette, RTL/LTR layout)
+js/i18n.js      Arabic/English interface switch
+js/app.js       application logic
+```
 
 ---
 Built by **Dalia Alotibi** · Moodle LMS & IT Trainer
