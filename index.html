@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuizForge · Dalia Alotibi</title>
+<meta name="description" content="Write questions in plain text, preview them live, and export to Moodle GIFT format.">
+<meta name="author" content="Dalia Alotibi">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22rg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f3d0c1%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c98a74%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235b3270%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232e1739%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20rx%3D%2246%22%20fill%3D%22url%28%23bg%29%22/%3E%3Cpath%20d%3D%22M70%2050%20Q128%2074%20128%20126%20H58%22%20fill%3D%22none%22%20stroke%3D%22url%28%23rg%29%22%20stroke-width%3D%2217%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2270%22%20cy%3D%2250%22%20r%3D%2212%22%20fill%3D%22%23f3d0c1%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%22112%22%20r%3D%225%22%20fill%3D%22%23d9a38e%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%22157%22%20cy%3D%2288%22%20r%3D%226.5%22%20fill%3D%22%23d9a38e%22%20opacity%3D%22.8%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%2262%22%20r%3D%228.5%22%20fill%3D%22%23f3d0c1%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7ecf9;--mute:#c9b5d3;--plum:#5b3270;--deep:#1e0f27;--deep2:#2e1739;--rose:#f3d0c1;--copper:#c98a74;--ok:#7fd8b0;--bad:#ff8a8a;--warn:#ffd27f;--card:rgba(255,255,255,.06);--line:rgba(243,208,193,.18);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 85% -10%,#4a2560 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3a1d48 0%,transparent 55%),var(--deep);line-height:1.6}
+a{color:var(--rose)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+header.brand{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;background:rgba(30,15,39,.72)}
+header.brand svg{width:42px;height:42px;flex:none}
+header.brand .who{line-height:1.2}
+header.brand .who b{display:block;font-size:15px}
+header.brand .who small{color:var(--copper);letter-spacing:1.5px;font-size:11px;font-weight:600}
+header.brand .sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px;font-weight:600;transition:.2s}
+.pill:hover{border-color:var(--rose);background:rgba(243,208,193,.12)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--rose),var(--copper));color:#2e1739;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(201,138,116,.35)}
+.btn.ghost{background:transparent;color:var(--rose);border:1px solid var(--line)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+h1.title{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:26px 0 6px;background:linear-gradient(90deg,var(--rose),#fff,var(--copper));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:var(--mute);margin-bottom:22px;max-width:680px}
+input,select,textarea{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--copper);outline-offset:1px}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.grid{display:grid;gap:14px}
+footer.brand{text-align:center;color:var(--mute);font-size:12px;padding:30px 0 40px}
+footer.brand a{text-decoration:none}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+textarea#src{min-height:420px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pill.on{background:linear-gradient(135deg,var(--rose),var(--copper));color:#2e1739;border-color:transparent}
+.qv{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:rgba(255,255,255,.03)}
+.qv b{display:block;margin-bottom:8px}
+.qv .o{padding:6px 10px;border-radius:8px;margin:4px 0;background:rgba(255,255,255,.04);cursor:pointer}
+.qv .o.ok{outline:1px solid var(--ok)}
+.qv .o.pick-ok{background:rgba(127,216,176,.2)}.qv .o.pick-bad{background:rgba(255,138,138,.18)}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(243,208,193,.14);color:var(--rose);margin-inline-start:6px}
+pre#gift{white-space:pre-wrap;direction:ltr;text-align:left;font-size:12.5px;background:rgba(0,0,0,.3);padding:14px;border-radius:12px;max-height:420px;overflow:auto}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.help{font-size:13px;color:var(--mute);margin-top:8px}
+.help code{background:rgba(0,0,0,.3);padding:1px 6px;border-radius:6px;direction:ltr;display:inline-block}
+
+</style>
+
+</head>
+<body>
+<header class="brand">
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d0c1"/><stop offset="1" stop-color="#c98a74"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3270"/><stop offset="1" stop-color="#2e1739"/></linearGradient></defs>
+<rect width="200" height="200" rx="46" fill="url(#bg)"/>
+<path d="M70 50 Q128 74 128 126 H58" fill="none" stroke="url(#rg)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70" cy="50" r="12" fill="#f3d0c1"/>
+<circle cx="150" cy="112" r="5" fill="#d9a38e" opacity=".55"/>
+<circle cx="157" cy="88" r="6.5" fill="#d9a38e" opacity=".8"/>
+<circle cx="162" cy="62" r="8.5" fill="#f3d0c1"/>
+</svg>
+
+<div class="who"><b data-t="_name"></b><small>DALIA ALOTIBI · REUSABLE PLATFORM</small></div>
+<div class="sp"></div>
+<button class="pill" id="langBtn" type="button">EN</button>
+</header>
+<main class="wrap">
+<h1 class="title" data-t="h1"></h1>
+<p class="lead" data-t="lead"></p>
+<div class="split">
+  <div class="card">
+    <label data-t="write"></label>
+    <textarea id="src" spellcheck="false"></textarea>
+    <div class="help"><span data-t="syn"></span><br><code>Q: question</code> <code>* correct</code> <code>- wrong</code> <code>TF: statement = true</code> <code>SA: question = answer</code> <code># feedback</code></div>
+    <div class="err" id="err"></div>
+  </div>
+  <div class="card">
+    <div class="tabs">
+      <button class="pill on" data-v="prev" data-t="prev"></button>
+      <button class="pill" data-v="gift" data-t="gift"></button>
+      <span style="flex:1"></span><span class="tag" id="cnt"></span>
+    </div>
+    <div id="prev"></div>
+    <pre id="gift" hidden></pre>
+    <div class="acts">
+      <button class="btn" id="dlGift" data-t="dl"></button>
+      <button class="btn ghost" id="dlJson">JSON</button>
+      <button class="btn ghost" id="copy" data-t="copy"></button>
+      <button class="btn ghost" id="sample" data-t="sample"></button>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer class="brand">© <span id="yr"></span> <a href="https://github.com/Dalyasg">Dalia Alotibi</a> · <a href="https://dalia-alotibi.netlify.app" data-t="_site"></a></footer>
+<script>
+/* ---------- tiny i18n core (shared) ---------- */
+const T={_name:["Dalia Alotibi","داليا العتيبي"],_site:["Website","الموقع"],
+h1:["QuizForge","مصنع الاختبارات"],
+lead:["Type questions in a friendly plain-text format. The preview is interactive, so you can test yourself. One click exports a GIFT file ready for Moodle's Question bank → Import.","اكتب الأسئلة بصيغة نصية بسيطة، وجرّب الأسئلة مباشرة في المعاينة التفاعلية، ثم صدّرها بضغطة واحدة كملف GIFT جاهز للاستيراد في بنك أسئلة مودل."],
+write:["Questions (plain text)","الأسئلة (نص عادي)"],syn:["Syntax:","الصيغة:"],
+prev:["Live preview","معاينة تفاعلية"],gift:["GIFT code","كود GIFT"],dl:["⬇ Download .gift","⬇ تحميل ‎.gift"],copy:["Copy","نسخ"],copied:["Copied ✓","تم النسخ ✓"],
+sample:["Load sample","تحميل مثال"],qs:["questions","سؤال"],mc:["Multiple choice","اختيار من متعدد"],tf:["True / False","صح / خطأ"],sa:["Short answer","إجابة قصيرة"],
+t:["True","صح"],f:["False","خطأ"],type:["Type your answer…","اكتب إجابتك…"],
+e1:["Line {n}: a choice question needs one * correct answer.","السطر {n}: سؤال الاختيار يحتاج إجابة صحيحة واحدة تبدأ بـ *."],
+};
+let LANG=(()=>{try{return localStorage.getItem("da-lang")||"ar"}catch(e){return "ar"}})();
+const t=k=>(T[k]||[k,k])[LANG==="ar"?1:0];
+function applyLang(){document.documentElement.lang=LANG;document.documentElement.dir=LANG==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+document.getElementById("langBtn").textContent=LANG==="ar"?"EN":"عربي";
+try{localStorage.setItem("da-lang",LANG)}catch(e){}
+if(typeof onLang==="function")onLang();}
+document.getElementById("langBtn").onclick=()=>{LANG=LANG==="ar"?"en":"ar";applyLang()};
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+<script>
+const SAMPLE=`Q: Which device forwards packets between different networks?
+* Router
+- Switch
+- Hub
+- Repeater
+# Routers work at layer 3 and connect networks.
+
+TF: MFA adds a second proof of identity = true
+
+SA: What protocol translates domain names to IP addresses? = DNS
+
+Q: ما الهدف الأساسي من النسخ الاحتياطي؟
+* استعادة البيانات عند فقدانها
+- تسريع الجهاز
+- زيادة مساحة القرص
+# قاعدة 3-2-1 أفضل ممارسة.`;
+const $=id=>document.getElementById(id);let Q=[],view="prev";
+function parse(txt){const out=[],errs=[];let cur=null;const lines=txt.split(/\r?\n/);
+ const push=()=>{if(cur){if(cur.type==="mc"&&cur.opts.filter(o=>o.ok).length!==1)errs.push(t("e1").replace("{n}",cur.line));out.push(cur)}cur=null};
+ lines.forEach((raw,n)=>{const l=raw.trim();if(!l){push();return}
+  let m;
+  if(m=l.match(/^Q:\s*(.+)/i)){push();cur={type:"mc",q:m[1],opts:[],fb:"",line:n+1}}
+  else if(m=l.match(/^TF:\s*(.+?)\s*=\s*(true|false|صح|خطأ)\s*$/i)){push();cur={type:"tf",q:m[1],ans:/true|صح/i.test(m[2]),fb:"",line:n+1}}
+  else if(m=l.match(/^SA:\s*(.+?)\s*=\s*(.+)$/i)){push();cur={type:"sa",q:m[1],ans:m[2].split("|").map(s=>s.trim()),fb:"",line:n+1}}
+  else if(cur&&(m=l.match(/^([*-])\s*(.+)/))&&cur.type==="mc")cur.opts.push({t:m[2],ok:m[1]==="*"});
+  else if(cur&&(m=l.match(/^#\s*(.+)/)))cur.fb=m[1];
+ });push();return{out,errs};}
+const g=s=>s.replace(/([~=#{}:])/g,"\\$1");
+function gift(){return Q.map((q,i)=>{const name=`::Q${i+1}:: `;const fb=q.fb?`#${g(q.fb)}`:"";
+ if(q.type==="mc")return `${name}${g(q.q)} {\n${q.opts.map(o=>`  ${o.ok?"=":"~"}${g(o.t)}`).join("\n")}\n  ${q.fb?"####"+g(q.fb):""}\n}`.replace(/\n  \n}/,"\n}");
+ if(q.type==="tf")return `${name}${g(q.q)} {${q.ans?"TRUE":"FALSE"}${fb}}`;
+ return `${name}${g(q.q)} {\n${q.ans.map(a=>`  =${g(a)}`).join("\n")}\n}`}).join("\n\n")+"\n";}
+function render(){const r=parse($("src").value);Q=r.out;$("err").textContent=r.errs.join(" · ");$("cnt").textContent=`${Q.length} ${t("qs")}`;
+ $("gift").textContent=gift();
+ $("prev").innerHTML=Q.map((q,i)=>{const head=`<b>${i+1}. ${esc(q.q)} <span class="tag">${t(q.type)}</span></b>`;
+  if(q.type==="mc")return `<div class="qv">${head}${q.opts.map(o=>`<div class="o" data-ok="${o.ok}">${esc(o.t)}</div>`).join("")}</div>`;
+  if(q.type==="tf")return `<div class="qv">${head}<div class="o" data-ok="${q.ans}">${t("t")}</div><div class="o" data-ok="${!q.ans}">${t("f")}</div></div>`;
+  return `<div class="qv">${head}<input data-ans="${esc(q.ans.join("|"))}" data-ph="type" placeholder="${t("type")}"></div>`}).join("");
+ $("prev").querySelectorAll(".o").forEach(o=>o.onclick=()=>{o.classList.add(o.dataset.ok==="true"?"pick-ok":"pick-bad")});
+ $("prev").querySelectorAll("input[data-ans]").forEach(inp=>inp.oninput=()=>{const ok=inp.dataset.ans.toLowerCase().split("|").includes(inp.value.trim().toLowerCase());inp.style.outline=ok?"2px solid var(--ok)":""});
+ try{localStorage.setItem("mqf-src",$("src").value)}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function dl(name,txt,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+$("src").oninput=render;
+$("dlGift").onclick=()=>dl("questions.gift",gift(),"text/plain");
+$("dlJson").onclick=()=>dl("questions.json",JSON.stringify(Q,null,2),"application/json");
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(gift());$("copy").textContent=t("copied");setTimeout(()=>$("copy").textContent=t("copy"),1500)}catch(e){}};
+$("sample").onclick=()=>{$("src").value=SAMPLE;render()};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-v]").forEach(x=>x.classList.remove("on"));b.classList.add("on");view=b.dataset.v;$("prev").hidden=view!=="prev";$("gift").hidden=view!=="gift"});
+$("src").value=(()=>{try{return localStorage.getItem("mqf-src")||SAMPLE}catch(e){return SAMPLE}})();
+function onLang(){render()}
+
+</script>
+<script>applyLang();</script>
+</body>
+</html>
